@@ -8,6 +8,14 @@ This is a **regression** project, built end to end: notebook → FastAPI → Str
 
 ---
 
+## 🌐 Live demo
+
+**Try it:** http://16.171.29.112: pick a pickup and dropoff in New York and get a fare estimate.
+
+Hosted on AWS EC2 (Docker, Amazon Linux 2023). The server may be switched off when not in use.
+
+---
+
 ## Results
 
 The models were tested on **103,315 trips they never saw during training**.
@@ -211,14 +219,14 @@ print(f"Predicted fare: ${model.predict(trip)[0]:.2f}")          # about $7.00
 - [x] Streamlit web app (calls the FastAPI service)
 - [x] Docker: API and web app run as two containers with one command
 - [x] CI/CD with GitHub Actions: every push runs the tests, builds the Docker image and prices a live trip
-- [ ] Deployment on AWS
+- [x] Deployed on AWS (EC2, Docker): live at http://16.171.29.112
 - [ ] Databricks
 
 ---
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit · Docker · GitHub Actions. Next: AWS · Databricks
+Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit · Docker · GitHub Actions · AWS EC2. Next: Databricks
 
 ## Related project
 
