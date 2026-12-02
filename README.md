@@ -167,6 +167,28 @@ docker compose run --rm api python -m pytest -v
 
 ---
 
+## Databricks: Spark + MLflow + Unity Catalog
+
+[`databricks/taxi_fare_databricks.ipynb`](databricks/taxi_fare_databricks.ipynb) runs the project at scale on Databricks (serverless):
+
+1. **Ingest:** downloads the CSVs from this repo into a Unity Catalog volume and saves Delta tables (`taxi_fare_train`: 1,048,575 trips; `taxi_fare_test`: 9,914 trips)
+2. **PySpark:** cleans the data and engineers Haversine distance features across the whole dataset, saved as the Delta table `taxi_fare_features`
+3. **Spark SQL:** average fare by distance, and how fares changed from 2009 to 2015
+4. **MLflow:** tracks 4 models, logging their settings, metrics and signatures
+5. **Unity Catalog:** registers the best model as `workspace.default.taxi_fare_model@champion`
+6. **Batch scoring:** runs the champion as a Spark UDF over the test trips and writes 9,829 predictions to `taxi_fare_predictions`
+
+| Model (MLflow run, 30% sample) | MAE | RMSE | R² |
+|---|---|---|---|
+| Baseline (mean) | $4.99 | $6.72 | 0.00 |
+| Linear regression | $2.51 | $4.12 | 0.63 |
+| Random Forest | $1.49 | $2.49 | 0.86 |
+| **Hist Gradient Boosting (champion)** | **$1.36** | **$2.34** | **0.88** |
+
+Gradient boosting beat the Random Forest used in the API, and trained about 35× faster.
+
+---
+
 ## Repository contents
 
 | File | What it is |
@@ -182,6 +204,7 @@ docker compose run --rm api python -m pytest -v
 | `Dockerfile` / `docker-compose.yml` | Container setup for the API and the app |
 | `tests/test_api.py` | 11 automated API tests |
 | `requirements.txt` | Python dependencies |
+| `databricks/taxi_fare_databricks.ipynb` | Databricks notebook: Spark, MLflow, Unity Catalog |
 | `images/` | Charts and screenshots used in this README |
 
 ---
@@ -220,13 +243,13 @@ print(f"Predicted fare: ${model.predict(trip)[0]:.2f}")          # about $7.00
 - [x] Docker: API and web app run as two containers with one command
 - [x] CI/CD with GitHub Actions: every push runs the tests, builds the Docker image and prices a live trip
 - [x] Deployed on AWS (EC2, Docker): live at http://16.171.29.112
-- [ ] Databricks
+- [x] Databricks: Spark feature engineering, MLflow tracking, Unity Catalog model registry, Spark batch scoring
 
 ---
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit · Docker · GitHub Actions · AWS EC2. Next: Databricks
+Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit · Docker · GitHub Actions · AWS EC2. Databricks (Spark, MLflow, Unity Catalog)
 
 ## Related project
 
