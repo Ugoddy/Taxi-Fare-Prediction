@@ -1,0 +1,34 @@
+# Runs the whole project with one command:  docker compose up --build
+#   API:  http://localhost:8001/docs
+#   App:  http://localhost:8502
+services:
+  api:
+    build: .
+    ports:
+      - "8001:8001"
+    healthcheck:
+      # The slim image has no curl, so use Python to check /health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  app:
+    build: .
+    command:
+      - streamlit
+      - run
+      - streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8502
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    environment:
+      # Inside Docker the app reaches the API by its service name, not localhost
+      API_URL: http://api:8001
+    ports:
+      - "8502:8502"
+    depends_on:
+      api:
+        condition: service_healthy

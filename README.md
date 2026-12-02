@@ -127,6 +127,36 @@ python -m streamlit run streamlit_app.py --server.port 8502
 
 ---
 
+## Run with Docker (recommended)
+
+The easiest way to run the project on any computer. No Python setup needed, just [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/Ugoddy/Taxi-Fare-Prediction.git
+cd Taxi-Fare-Prediction
+docker compose up --build
+```
+
+- Web app: http://localhost:8502
+- API docs: http://localhost:8001/docs
+
+`docker compose` starts two containers from one image (Python 3.13, scikit-learn 1.7.2):
+
+| Container | What it runs | Port |
+|---|---|---|
+| `api` | FastAPI service with the trained model, plus a health check | 8001 |
+| `app` | Streamlit web app, which calls the API over Docker's internal network | 8502 |
+
+The app container waits until the API passes its health check before starting. Training data and the notebook are left out of the image (`.dockerignore`) to keep it small.
+
+Run the tests inside the container:
+
+```bash
+docker compose run --rm api python -m pytest -v
+```
+
+---
+
 ## Repository contents
 
 | File | What it is |
@@ -139,6 +169,7 @@ python -m streamlit run streamlit_app.py --server.port 8502
 | `predictions.csv` | Predicted fares for the 9,914 test trips |
 | `main.py` | FastAPI prediction service |
 | `streamlit_app.py` | Streamlit web app |
+| `Dockerfile` / `docker-compose.yml` | Container setup for the API and the app |
 | `tests/test_api.py` | 11 automated API tests |
 | `requirements.txt` | Python dependencies |
 | `images/` | Charts and screenshots used in this README |
@@ -176,7 +207,7 @@ print(f"Predicted fare: ${model.predict(trip)[0]:.2f}")          # about $7.00
 - [x] Notebook: cleaning, features, model comparison, saved pipeline
 - [x] FastAPI prediction service (11 automated tests passing)
 - [x] Streamlit web app (calls the FastAPI service)
-- [ ] Docker container
+- [x] Docker: API and web app run as two containers with one command
 - [ ] CI/CD with GitHub Actions (tests + Docker build)
 - [ ] Deployment on AWS
 - [ ] Databricks
@@ -185,7 +216,7 @@ print(f"Predicted fare: ${model.predict(trip)[0]:.2f}")          # about $7.00
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit. Next: Docker · GitHub Actions · AWS · Databricks
+Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit · Docker. Next: GitHub Actions · AWS · Databricks
 
 ## Related project
 

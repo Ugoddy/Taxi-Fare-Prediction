@@ -1,0 +1,15 @@
+# Keep the Docker image small: leave out data, notebooks and local clutter
+.git
+.venv
+venv
+env
+__pycache__
+*.pyc
+.pytest_cache
+.ipynb_checkpoints
+*.csv
+*.ipynb
+images
+README.md
+.DS_Store
+.env
