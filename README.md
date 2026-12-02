@@ -210,7 +210,7 @@ print(f"Predicted fare: ${model.predict(trip)[0]:.2f}")          # about $7.00
 - [x] FastAPI prediction service (11 automated tests passing)
 - [x] Streamlit web app (calls the FastAPI service)
 - [x] Docker: API and web app run as two containers with one command
-- [ ] CI/CD with GitHub Actions (tests + Docker build)
+- [x] CI/CD with GitHub Actions: every push runs the tests, builds the Docker image and prices a live trip
 - [ ] Deployment on AWS
 - [ ] Databricks
 
@@ -218,7 +218,7 @@ print(f"Predicted fare: ${model.predict(trip)[0]:.2f}")          # about $7.00
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit · Docker. Next: GitHub Actions · AWS · Databricks
+Python · pandas · NumPy · scikit-learn · Matplotlib · Jupyter · FastAPI · pytest · Streamlit · Docker · GitHub Actions. Next: AWS · Databricks
 
 ## Related project
 
