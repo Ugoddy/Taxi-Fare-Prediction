@@ -1,5 +1,7 @@
 # 🚕 NYC Taxi Fare Prediction
 
+[![CI](https://github.com/Ugoddy/Taxi-Fare-Prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/Ugoddy/Taxi-Fare-Prediction/actions/workflows/ci.yml)
+
 Predicts the fare of a New York City taxi trip **before it starts**, from the pickup and dropoff locations, the pickup time and the number of passengers. Ride-hailing companies solve this same pricing problem at scale.
 
 This is a **regression** project, built end to end: notebook → FastAPI → Streamlit → Docker → GitHub Actions CI/CD → AWS → Databricks.
